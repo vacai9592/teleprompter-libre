@@ -1,0 +1,113 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #07060d;
+  --color-panel: #12101d;
+  --color-card: #171427;
+  --color-neon-purple: #a855f7;
+  --color-neon-cyan: #22d3ee;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --animate-fade: fade 0.2s ease-out;
+  --animate-sheet: sheet 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+  --animate-count: count 1s ease-out;
+
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes sheet {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  @keyframes count {
+    0% { transform: scale(1.6); opacity: 0; }
+    25% { transform: scale(1); opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: scale(0.85); opacity: 0; }
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink);
+  color: #fff;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+/* Fondo con brillo neón sutil en las pantallas de lista y editor. */
+.app-bg {
+  background:
+    radial-gradient(120% 60% at 0% 0%, rgb(168 85 247 / 0.18), transparent 60%),
+    radial-gradient(100% 50% at 100% 100%, rgb(34 211 238 / 0.12), transparent 60%),
+    var(--color-ink);
+}
+
+.neon-text {
+  background: linear-gradient(90deg, var(--color-neon-purple), var(--color-neon-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Deslizadores grandes, fáciles de usar con el pulgar. */
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2.25rem;
+  background: transparent;
+}
+.range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-neon-purple), var(--color-neon-cyan));
+}
+.range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-neon-purple), var(--color-neon-cyan));
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgb(168 85 247 / 0.35), 0 0 16px rgb(34 211 238 / 0.6);
+}
+.range::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgb(168 85 247 / 0.35), 0 0 16px rgb(34 211 238 / 0.6);
+}
+
+/* Palabra que va leyendo el modo "sigue mi voz". */
+.word-current {
+  color: var(--color-neon-cyan);
+  text-shadow: 0 0 18px rgb(34 211 238 / 0.7);
+}
+.word-read {
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
