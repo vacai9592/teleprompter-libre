@@ -24,6 +24,71 @@ export interface Recording {
   filename: string
   mimeType: string
   seconds: number
+  /** Tamaño del video guardado, si se conoce. */
+  width?: number
+  height?: number
+}
+
+export interface RecordOptions {
+  /** Elemento <video> con la cámara en vivo (fuente para recortar). */
+  video: HTMLVideoElement | null
+  /** Tamaño final; null = grabar la cámara tal cual. */
+  size: { width: number; height: number } | null
+  /** Bits por segundo del video. */
+  bitrate: number
+}
+
+export function canCrop(): boolean {
+  return typeof HTMLCanvasElement !== 'undefined' && 'captureStream' in HTMLCanvasElement.prototype
+}
+
+/**
+ * Dibuja la cámara recortada («cover», centrada) en un lienzo del tamaño pedido y
+ * devuelve un stream de ese lienzo con el audio original. Así el archivo sale
+ * exactamente en 9:16, 4:5, 1:1 o 16:9 sin importar lo que entregue la cámara.
+ */
+function croppedStream(src: MediaStream, video: HTMLVideoElement, width: number, height: number) {
+  const canvas = document.createElement('canvas')
+  canvas.width = width
+  canvas.height = height
+  const ctx = canvas.getContext('2d', { alpha: false })!
+  ctx.imageSmoothingQuality = 'high'
+  let alive = true
+  let raf = 0
+
+  const draw = () => {
+    const vw = video.videoWidth
+    const vh = video.videoHeight
+    if (vw && vh) {
+      const scale = Math.max(width / vw, height / vh)
+      const sw = width / scale
+      const sh = height / scale
+      ctx.drawImage(video, (vw - sw) / 2, (vh - sh) / 2, sw, sh, 0, 0, width, height)
+    }
+  }
+  const v = video as HTMLVideoElement & {
+    requestVideoFrameCallback?: (cb: () => void) => number
+    cancelVideoFrameCallback?: (id: number) => void
+  }
+  const loop = () => {
+    if (!alive) return
+    draw()
+    raf = v.requestVideoFrameCallback ? v.requestVideoFrameCallback(loop) : requestAnimationFrame(loop)
+  }
+  draw()
+  loop()
+
+  const canvasStream = canvas.captureStream(30)
+  const out = new MediaStream([...canvasStream.getVideoTracks(), ...src.getAudioTracks()])
+  return {
+    stream: out,
+    stop() {
+      alive = false
+      if (v.cancelVideoFrameCallback) v.cancelVideoFrameCallback(raf)
+      else cancelAnimationFrame(raf)
+      canvasStream.getTracks().forEach((t) => t.stop())
+    },
+  }
 }
 
 function fileName(ext: string): string {
@@ -41,22 +106,39 @@ export function useRecorder(stream: MediaStream | null) {
   const chunks = useRef<Blob[]>([])
   const startedAt = useRef(0)
   const timer = useRef<number | undefined>(undefined)
+  const cropRef = useRef<{ stop: () => void } | null>(null)
 
-  const start = useCallback(() => {
+  const start = useCallback((opts?: RecordOptions) => {
     if (!stream) return
     setError(null)
     chunks.current = []
     const mimeType = pickMimeType()
+
+    let source = stream
+    let size: { width: number; height: number } | undefined
+    cropRef.current?.stop()
+    cropRef.current = null
+    if (opts?.size && opts.video && canCrop()) {
+      try {
+        const c = croppedStream(stream, opts.video, opts.size.width, opts.size.height)
+        cropRef.current = c
+        source = c.stream
+        size = opts.size
+      } catch {
+        source = stream // si el recorte falla, se graba la cámara tal cual
+      }
+    }
+
     let rec: MediaRecorder
     try {
-      rec = new MediaRecorder(stream, {
+      rec = new MediaRecorder(source, {
         ...(mimeType ? { mimeType } : {}),
-        videoBitsPerSecond: 6_000_000,
+        videoBitsPerSecond: opts?.bitrate ?? 6_000_000,
         audioBitsPerSecond: 128_000,
       })
     } catch {
       try {
-        rec = new MediaRecorder(stream)
+        rec = new MediaRecorder(source)
       } catch (e) {
         setError(e instanceof Error ? e.message : 'Tu navegador no puede grabar video.')
         return
@@ -67,11 +149,13 @@ export function useRecorder(stream: MediaStream | null) {
     }
     rec.onstop = () => {
       window.clearInterval(timer.current)
+      cropRef.current?.stop()
+      cropRef.current = null
       const type = rec.mimeType || mimeType || 'video/webm'
       const blob = new Blob(chunks.current, { type })
       const ext = type.includes('mp4') ? 'mp4' : 'webm'
       const secs = Math.round((Date.now() - startedAt.current) / 1000)
-      setResult({ blob, url: URL.createObjectURL(blob), filename: fileName(ext), mimeType: type, seconds: secs })
+      setResult({ blob, url: URL.createObjectURL(blob), filename: fileName(ext), mimeType: type, seconds: secs, ...size })
       setRecording(false)
     }
     rec.onerror = () => setError('La grabación se interrumpió.')
@@ -100,6 +184,7 @@ export function useRecorder(stream: MediaStream | null) {
   useEffect(
     () => () => {
       window.clearInterval(timer.current)
+      cropRef.current?.stop()
       const rec = recRef.current
       if (rec && rec.state !== 'inactive') {
         rec.onstop = null

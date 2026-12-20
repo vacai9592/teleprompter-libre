@@ -1,15 +1,23 @@
 @import 'tailwindcss';
 
+/*
+  Estilo «arcilla» (claymorphism): superficies mate gris azulado, relieve suave
+  con luz arriba a la izquierda, sombras difusas y acentos pastel apagados.
+*/
 @theme {
-  --color-ink: #07060d;
-  --color-panel: #12101d;
-  --color-card: #171427;
-  --color-neon-purple: #a855f7;
-  --color-neon-cyan: #22d3ee;
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --color-base: #dfe5ec;
+  --color-surface: #e9eef3;
+  --color-ink: #2b3748;
+  --color-muted: #6c7889;
+  --color-navy: #34455c;
+  --color-night: #1c2431;
+  --color-teal: #5e9ea3;
+  --color-lilac: #8c89c4;
+  --color-rose: #d98c8c;
+  --font-sans: 'Nunito Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   --animate-fade: fade 0.2s ease-out;
-  --animate-sheet: sheet 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+  --animate-sheet: sheet 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
   --animate-count: count 1s ease-out;
 
   @keyframes fade {
@@ -21,10 +29,10 @@
     to { transform: translateY(0); }
   }
   @keyframes count {
-    0% { transform: scale(1.6); opacity: 0; }
+    0% { transform: scale(1.4); opacity: 0; }
     25% { transform: scale(1); opacity: 1; }
     85% { opacity: 1; }
-    100% { transform: scale(0.85); opacity: 0; }
+    100% { transform: scale(0.9); opacity: 0; }
   }
 }
 
@@ -36,24 +44,80 @@ body,
 
 body {
   margin: 0;
-  background: var(--color-ink);
-  color: #fff;
+  background: var(--color-base);
+  color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior: none;
 }
 
-/* Fondo con brillo neón sutil en las pantallas de lista y editor. */
+/* Fondo de las pantallas claras: degradado muy suave, como luz de estudio. */
 .app-bg {
   background:
-    radial-gradient(120% 60% at 0% 0%, rgb(168 85 247 / 0.18), transparent 60%),
-    radial-gradient(100% 50% at 100% 100%, rgb(34 211 238 / 0.12), transparent 60%),
-    var(--color-ink);
+    radial-gradient(110% 55% at 0% 0%, rgb(255 255 255 / 0.55), transparent 60%),
+    radial-gradient(90% 45% at 100% 100%, rgb(140 137 196 / 0.12), transparent 60%),
+    var(--color-base);
 }
 
-.neon-text {
-  background: linear-gradient(90deg, var(--color-neon-purple), var(--color-neon-cyan));
+/* Pieza de arcilla en relieve. */
+.clay {
+  background: linear-gradient(145deg, #eef2f6, #dde3ea);
+  box-shadow:
+    9px 9px 22px rgb(163 175 191 / 0.55),
+    -7px -7px 18px rgb(255 255 255 / 0.85),
+    inset 1px 1px 1px rgb(255 255 255 / 0.7),
+    inset -2px -3px 6px rgb(160 172 190 / 0.18);
+}
+.clay-sm {
+  background: linear-gradient(145deg, #eef2f6, #dde3ea);
+  box-shadow:
+    5px 5px 12px rgb(163 175 191 / 0.5),
+    -4px -4px 10px rgb(255 255 255 / 0.85),
+    inset 1px 1px 1px rgb(255 255 255 / 0.7);
+}
+/* Hundido, como una marca presionada en la arcilla (campos, carriles). */
+.clay-inset {
+  background: #dbe1e8;
+  box-shadow:
+    inset 4px 4px 9px rgb(163 175 191 / 0.55),
+    inset -4px -4px 9px rgb(255 255 255 / 0.8);
+}
+/* Botones de color: relieve con brillo arriba y sombra tintada. */
+.clay-navy {
+  background: linear-gradient(150deg, #44576f, #2f3e53);
+  box-shadow:
+    6px 8px 18px rgb(47 62 83 / 0.35),
+    inset 2px 2px 3px rgb(255 255 255 / 0.18),
+    inset -3px -4px 8px rgb(0 0 0 / 0.18);
+}
+.clay-teal {
+  background: linear-gradient(150deg, #7bb5b9, #538f94);
+  box-shadow:
+    6px 8px 18px rgb(70 130 135 / 0.35),
+    inset 2px 2px 3px rgb(255 255 255 / 0.3),
+    inset -3px -4px 8px rgb(0 0 0 / 0.12);
+}
+.clay-rose {
+  background: linear-gradient(150deg, #e7a3a3, #c97878);
+  box-shadow:
+    6px 8px 18px rgb(201 120 120 / 0.35),
+    inset 2px 2px 3px rgb(255 255 255 / 0.3),
+    inset -3px -4px 8px rgb(0 0 0 / 0.12);
+}
+/* Vidrio esmerilado oscuro para controles sobre la cámara o el teleprompter. */
+.frost {
+  background: rgb(36 46 62 / 0.55);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow:
+    inset 1px 1px 1px rgb(255 255 255 / 0.18),
+    inset -1px -2px 4px rgb(0 0 0 / 0.2),
+    0 6px 16px rgb(0 0 0 / 0.25);
+}
+
+.title-grad {
+  background: linear-gradient(90deg, var(--color-navy), #5b6f8c 60%, var(--color-teal));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -67,37 +131,40 @@ body {
   background: transparent;
 }
 .range::-webkit-slider-runnable-track {
-  height: 6px;
+  height: 10px;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--color-neon-purple), var(--color-neon-cyan));
+  background: #d5dce4;
+  box-shadow: inset 2px 2px 4px rgb(163 175 191 / 0.6), inset -2px -2px 4px rgb(255 255 255 / 0.8);
 }
 .range::-moz-range-track {
-  height: 6px;
+  height: 10px;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--color-neon-purple), var(--color-neon-cyan));
+  background: #d5dce4;
+  box-shadow: inset 2px 2px 4px rgb(163 175 191 / 0.6), inset -2px -2px 4px rgb(255 255 255 / 0.8);
 }
 .range::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 26px;
-  height: 26px;
-  margin-top: -10px;
+  width: 28px;
+  height: 28px;
+  margin-top: -9px;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 4px rgb(168 85 247 / 0.35), 0 0 16px rgb(34 211 238 / 0.6);
+  background: linear-gradient(145deg, #f4f7fa, #d9e0e8);
+  box-shadow: 3px 3px 8px rgb(140 152 170 / 0.6), -2px -2px 5px rgb(255 255 255 / 0.9),
+    inset 0 0 0 6px rgb(94 158 163 / 0.9);
 }
 .range::-moz-range-thumb {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border: 0;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 4px rgb(168 85 247 / 0.35), 0 0 16px rgb(34 211 238 / 0.6);
+  background: linear-gradient(145deg, #f4f7fa, #d9e0e8);
+  box-shadow: 3px 3px 8px rgb(140 152 170 / 0.6), -2px -2px 5px rgb(255 255 255 / 0.9),
+    inset 0 0 0 6px rgb(94 158 163 / 0.9);
 }
 
 /* Palabra que va leyendo el modo "sigue mi voz". */
 .word-current {
-  color: var(--color-neon-cyan);
-  text-shadow: 0 0 18px rgb(34 211 238 / 0.7);
+  color: #9fd6da;
 }
 .word-read {
   opacity: 0.45;

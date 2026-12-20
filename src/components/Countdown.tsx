@@ -16,15 +16,14 @@ export function Countdown({ seconds = 3, onDone }: { seconds?: number; onDone: (
   if (n <= 0) return null
   return (
     <div
-      className="fixed inset-0 z-40 flex items-center justify-center bg-black/55 backdrop-blur-[2px]"
+      className="fixed inset-0 z-40 flex items-center justify-center bg-night/45 backdrop-blur-[3px]"
       onClick={onDone}
       role="timer"
       aria-live="assertive"
     >
       <span
         key={n}
-        className="neon-text text-[38vw] leading-none font-black animate-count sm:text-[12rem]"
-        style={{ filter: 'drop-shadow(0 0 30px rgb(168 85 247 / 0.7))' }}
+        className="frost flex size-[46vw] max-h-64 max-w-64 items-center justify-center rounded-full text-[26vw] leading-none font-black text-white animate-count sm:text-[9rem]"
       >
         {n}
       </span>

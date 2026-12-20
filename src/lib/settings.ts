@@ -8,8 +8,8 @@ export const DEFAULT_SETTINGS: Settings = {
   recorderFontSize: 28,
   lineHeight: 1.45,
   margin: 6,
-  textColor: '#ffffff',
-  bgColor: '#000000',
+  textColor: '#f4f6f9',
+  bgColor: '#1c2431',
   mirrorX: false,
   mirrorY: false,
   speed: 10,
@@ -19,6 +19,8 @@ export const DEFAULT_SETTINGS: Settings = {
   overlayHeight: 38,
   overlayOpacity: 0.55,
   speechLang: 'es-CO',
+  recFormat: '9:16',
+  recQuality: 1080,
 }
 
 function load(): Settings {

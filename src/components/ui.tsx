@@ -98,12 +98,11 @@ export function Icon({ name, className = 'size-6' }: { name: IconName; className
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'cyan'
 
 const variants: Record<Variant, string> = {
-  primary:
-    'bg-gradient-to-r from-neon-purple to-fuchsia-500 text-white shadow-[0_0_24px_-4px_var(--color-neon-purple)] active:brightness-110',
-  cyan: 'bg-neon-cyan text-ink shadow-[0_0_24px_-6px_var(--color-neon-cyan)] active:brightness-110',
-  secondary: 'bg-white/8 text-white border border-white/10 active:bg-white/15',
-  ghost: 'text-white/80 active:bg-white/10',
-  danger: 'bg-red-500/90 text-white active:bg-red-500',
+  primary: 'clay-navy text-white active:brightness-110',
+  cyan: 'clay-teal text-white active:brightness-105',
+  secondary: 'clay-sm text-ink active:brightness-95',
+  ghost: 'text-muted active:bg-black/5',
+  danger: 'clay-rose text-white active:brightness-105',
 }
 
 interface BtnProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -115,7 +114,7 @@ export function Button({ variant = 'secondary', icon, className = '', children, 
   return (
     <button
       type="button"
-      className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl px-5 text-base font-semibold transition select-none disabled:opacity-40 ${variants[variant]} ${className}`}
+      className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl px-5 text-base font-bold transition select-none active:scale-[0.98] disabled:opacity-40 disabled:shadow-none ${variants[variant]} ${className}`}
       {...rest}
     >
       {icon && <Icon name={icon} className="size-5" />}
@@ -129,22 +128,33 @@ interface IconBtnProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   label: string
   active?: boolean
   size?: 'md' | 'lg'
+  /** light: sobre fondos claros (arcilla). dark: sobre cámara o teleprompter (vidrio). */
+  tone?: 'light' | 'dark'
+  /** Botón principal resaltado (relieve verde azulado). */
+  accent?: boolean
 }
 
-export function IconButton({ icon, label, active, size = 'md', className = '', ...rest }: IconBtnProps) {
+export function IconButton({ icon, label, active, size = 'md', tone = 'light', accent, className = '', ...rest }: IconBtnProps) {
   const dims = size === 'lg' ? 'size-16' : 'size-12'
+  const look = accent
+    ? 'clay-teal text-white'
+    : tone === 'dark'
+      ? active
+        ? 'bg-teal/85 text-white shadow-[inset_1px_1px_1px_rgb(255_255_255/0.3)]'
+        : 'frost text-white/90'
+      : active
+        ? 'clay-teal text-white'
+        : 'clay-sm text-ink'
   return (
     <button
       type="button"
       aria-label={label}
       title={label}
       aria-pressed={active}
-      className={`inline-flex ${dims} shrink-0 items-center justify-center rounded-full transition select-none active:scale-95 disabled:opacity-40 ${
-        active ? 'bg-neon-cyan/20 text-neon-cyan ring-1 ring-neon-cyan/60' : 'bg-white/10 text-white active:bg-white/20'
-      } ${className}`}
+      className={`inline-flex ${dims} shrink-0 items-center justify-center rounded-full transition select-none active:scale-95 disabled:opacity-40 ${look} ${className}`}
       {...rest}
     >
-      <Icon name={icon} className={size === 'lg' ? 'size-8' : 'size-6'} />
+      <Icon name={icon} className={size === 'lg' ? 'size-7' : 'size-[22px]'} />
     </button>
   )
 }
@@ -172,12 +182,12 @@ export function Sheet({
   if (!open) return null
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center" role="dialog" aria-modal="true" aria-label={title}>
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm animate-fade" onClick={onClose} />
-      <div className="relative max-h-[85dvh] w-full max-w-lg overflow-y-auto rounded-t-3xl border-t border-white/10 bg-panel px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] animate-sheet">
-        <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-white/20" />
+      <div className="absolute inset-0 bg-night/40 backdrop-blur-[3px] animate-fade" onClick={onClose} />
+      <div className="app-bg relative max-h-[85dvh] w-full max-w-lg overflow-y-auto rounded-t-[2rem] px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-ink shadow-[0_-10px_40px_rgb(28_36_49/0.25)] animate-sheet">
+        <div className="clay-inset mx-auto mb-3 h-1.5 w-12 rounded-full" />
         {title && (
-          <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-lg font-bold">{title}</h2>
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <h2 className="truncate text-lg font-extrabold">{title}</h2>
             <IconButton icon="close" label="Cerrar" onClick={onClose} className="size-10!" />
           </div>
         )}
@@ -202,11 +212,13 @@ export function SheetItem({
     <button
       type="button"
       onClick={onClick}
-      className={`flex min-h-14 w-full items-center gap-4 rounded-2xl px-4 text-left text-base font-medium active:bg-white/10 ${
-        danger ? 'text-red-400' : 'text-white'
+      className={`flex min-h-14 w-full items-center gap-4 rounded-2xl px-4 text-left text-base font-semibold transition active:bg-black/5 ${
+        danger ? 'text-[#b55f5f]' : 'text-ink'
       }`}
     >
-      <Icon name={icon} className="size-6 opacity-80" />
+      <span className={`clay-sm flex size-9 items-center justify-center rounded-xl ${danger ? 'text-[#b55f5f]' : 'text-navy'}`}>
+        <Icon name={icon} className="size-[18px]" />
+      </span>
       {children}
     </button>
   )
@@ -233,8 +245,8 @@ export function ConfirmDialog({
 }) {
   return (
     <Sheet open={open} onClose={onCancel}>
-      <h2 className="text-xl font-bold">{title}</h2>
-      {message && <p className="mt-2 text-white/70">{message}</p>}
+      <h2 className="text-xl font-extrabold">{title}</h2>
+      {message && <p className="mt-2 text-muted">{message}</p>}
       <div className="mt-6 grid grid-cols-2 gap-3">
         <Button onClick={onCancel}>Cancelar</Button>
         <Button variant={danger ? 'danger' : 'primary'} onClick={onConfirm}>
@@ -265,9 +277,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           role="status"
           className="pointer-events-none fixed inset-x-0 top-[max(1rem,env(safe-area-inset-top))] z-[60] flex justify-center px-4"
         >
-          <div className="rounded-2xl border border-neon-cyan/30 bg-panel/95 px-5 py-3 text-sm font-medium shadow-[0_0_30px_-8px_var(--color-neon-cyan)] animate-fade">
-            {msg}
-          </div>
+          <div className="clay rounded-2xl px-5 py-3 text-sm font-semibold text-ink animate-fade">{msg}</div>
         </div>
       )}
     </ToastCtx.Provider>
@@ -300,8 +310,8 @@ export function Slider({
   return (
     <label className="block py-2">
       <div className="mb-1 flex justify-between text-sm">
-        <span className="text-white/80">{label}</span>
-        <span className="font-mono text-neon-cyan">{format ? format(value) : value}</span>
+        <span className="font-semibold text-ink/80">{label}</span>
+        <span className="font-bold text-teal tabular-nums">{format ? format(value) : value}</span>
       </div>
       <input
         type="range"
@@ -325,12 +335,51 @@ export function Toggle({ label, checked, onChange }: { label: string; checked: b
       onClick={() => onChange(!checked)}
       className="flex min-h-12 w-full items-center justify-between py-2 text-left"
     >
-      <span className="text-white/80">{label}</span>
-      <span
-        className={`relative h-7 w-12 rounded-full transition ${checked ? 'bg-neon-purple shadow-[0_0_14px_-2px_var(--color-neon-purple)]' : 'bg-white/15'}`}
-      >
-        <span className={`absolute top-1 size-5 rounded-full bg-white transition-all ${checked ? 'left-6' : 'left-1'}`} />
+      <span className="font-semibold text-ink/80">{label}</span>
+      <span className={`relative h-8 w-14 rounded-full transition ${checked ? 'clay-teal' : 'clay-inset'}`}>
+        <span
+          className={`absolute top-1 size-6 rounded-full bg-gradient-to-br from-white to-[#dfe5ec] shadow-[2px_2px_5px_rgb(100_115_135/0.45)] transition-all ${
+            checked ? 'left-7' : 'left-1'
+          }`}
+        />
       </span>
     </button>
+  )
+}
+
+/* ───────────── Selector segmentado ───────────── */
+
+export function Segmented<T extends string | number>({
+  value,
+  options,
+  onChange,
+  disabled,
+}: {
+  value: T
+  options: { value: T; label: string }[]
+  onChange: (v: T) => void
+  disabled?: boolean
+}) {
+  return (
+    <div className="clay-inset flex rounded-2xl p-1" role="radiogroup">
+      {options.map((o) => {
+        const on = o.value === value
+        return (
+          <button
+            key={String(o.value)}
+            type="button"
+            role="radio"
+            aria-checked={on}
+            disabled={disabled}
+            onClick={() => onChange(o.value)}
+            className={`min-h-10 flex-1 rounded-xl px-3 text-sm font-bold transition disabled:opacity-40 ${
+              on ? 'clay-sm text-ink' : 'text-muted'
+            }`}
+          >
+            {o.label}
+          </button>
+        )
+      })}
+    </div>
   )
 }

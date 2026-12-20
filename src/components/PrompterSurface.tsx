@@ -277,9 +277,9 @@ export function PrompterSurface(props: PrompterSurfaceProps) {
 
         {showGuide && (
           <div className="pointer-events-none absolute inset-x-0" style={{ top: `${guide}%` }}>
-            <div className="h-0.5 -translate-y-1/2 bg-gradient-to-r from-neon-purple via-neon-cyan/50 to-neon-purple opacity-70" />
-            <div className="absolute top-0 left-0 size-0 -translate-y-1/2 border-y-[10px] border-l-[14px] border-y-transparent border-l-neon-cyan" />
-            <div className="absolute top-0 right-0 size-0 -translate-y-1/2 border-y-[10px] border-r-[14px] border-y-transparent border-r-neon-cyan" />
+            <div className="h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-[#a9dadd]/70 to-transparent" />
+            <div className="absolute top-0 left-0 size-0 -translate-y-1/2 border-y-[8px] border-l-[11px] border-y-transparent border-l-[#a9dadd]/90" />
+            <div className="absolute top-0 right-0 size-0 -translate-y-1/2 border-y-[8px] border-r-[11px] border-y-transparent border-r-[#a9dadd]/90" />
           </div>
         )}
       </div>
@@ -287,7 +287,7 @@ export function PrompterSurface(props: PrompterSurfaceProps) {
       <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-white/5">
         <div
           ref={progressRef}
-          className="h-full origin-left bg-gradient-to-r from-neon-purple to-neon-cyan"
+          className="h-full origin-left bg-gradient-to-r from-lilac/80 to-teal/90"
           style={{ transform: 'scaleX(0)' }}
         />
       </div>

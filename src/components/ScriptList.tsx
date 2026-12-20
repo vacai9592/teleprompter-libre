@@ -76,8 +76,8 @@ export function ScriptList({ navigate }: { navigate: (r: Route) => void }) {
     <div className="app-bg min-h-dvh px-4 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[calc(6.5rem+env(safe-area-inset-bottom))]">
       <header className="mx-auto mb-6 flex max-w-xl items-center justify-between">
         <div>
-          <h1 className="neon-text text-3xl font-black tracking-tight">Teleprompter</h1>
-          <p className="text-sm text-white/50">Libre · sin anuncios · sin cuentas</p>
+          <h1 className="title-grad text-[2rem] leading-tight font-black tracking-tight">Teleprompter</h1>
+          <p className="text-sm font-semibold text-muted">Libre · sin anuncios · sin cuentas</p>
         </div>
         <IconButton icon="dots" label="Importar y exportar" onClick={() => setIoOpen(true)} />
       </header>
@@ -85,11 +85,11 @@ export function ScriptList({ navigate }: { navigate: (r: Route) => void }) {
       <main className="mx-auto max-w-xl">
         {scripts === null ? null : scripts.length === 0 ? (
           <div className="mt-16 flex flex-col items-center text-center">
-            <div className="mb-5 flex size-20 items-center justify-center rounded-3xl bg-neon-purple/15 text-neon-cyan ring-1 ring-neon-purple/40">
+            <div className="clay mb-6 flex size-24 items-center justify-center rounded-[2rem] text-teal">
               <Icon name="text" className="size-10" />
             </div>
-            <h2 className="text-xl font-bold">Aún no tienes guiones</h2>
-            <p className="mt-2 max-w-xs text-white/60">Crea el primero o prueba con uno de ejemplo.</p>
+            <h2 className="text-xl font-extrabold">Aún no tienes guiones</h2>
+            <p className="mt-2 max-w-xs text-muted">Crea el primero o prueba con uno de ejemplo.</p>
             <div className="mt-6 grid w-full max-w-xs gap-3">
               <Button variant="secondary" onClick={() => create('Guion de ejemplo', EXAMPLE)}>
                 Probar con un ejemplo
@@ -100,24 +100,24 @@ export function ScriptList({ navigate }: { navigate: (r: Route) => void }) {
             </div>
           </div>
         ) : (
-          <ul className="grid gap-3">
+          <ul className="grid gap-5">
             {scripts.map((s) => (
               <li
                 key={s.id}
-                className="rounded-3xl border border-white/8 bg-card/80 p-4 shadow-[0_0_40px_-24px_var(--color-neon-purple)]"
+                className="clay rounded-[1.75rem] p-4"
               >
                 <button
                   type="button"
                   className="block w-full text-left"
                   onClick={() => navigate({ name: 'edit', id: s.id })}
                 >
-                  <h2 className="truncate text-lg font-bold">{s.title || 'Sin título'}</h2>
-                  <p className="mt-0.5 text-xs text-white/50">
+                  <h2 className="truncate text-lg font-extrabold">{s.title || 'Sin título'}</h2>
+                  <p className="mt-0.5 text-xs font-semibold text-muted">
                     {countWords(s.content)} palabras · ~{estimateDuration(s.content)} · {formatDate(s.updatedAt)}
                   </p>
-                  {s.content.trim() && <p className="mt-2 line-clamp-2 text-sm text-white/65">{s.content}</p>}
+                  {s.content.trim() && <p className="mt-2 line-clamp-2 text-sm text-ink/70">{s.content}</p>}
                 </button>
-                <div className="mt-3 flex items-center gap-2">
+                <div className="mt-4 flex items-center gap-2.5">
                   <Button
                     variant="primary"
                     icon="play"
@@ -142,7 +142,7 @@ export function ScriptList({ navigate }: { navigate: (r: Route) => void }) {
         )}
       </main>
 
-      <div className="fixed inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/90 to-transparent px-4 pt-8 pb-[max(1rem,env(safe-area-inset-bottom))]">
+      <div className="fixed inset-x-0 bottom-0 bg-gradient-to-t from-base via-base/90 to-transparent px-4 pt-8 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <Button variant="primary" icon="plus" className="mx-auto flex min-h-14 w-full max-w-xl text-lg" onClick={() => create()}>
           Nuevo guion
         </Button>
@@ -204,7 +204,7 @@ export function ScriptList({ navigate }: { navigate: (r: Route) => void }) {
             Exportar todos (.txt)
           </SheetItem>
         </div>
-        <p className="mt-4 text-xs text-white/45">
+        <p className="mt-4 text-xs text-muted">
           Tus guiones viven solo en este navegador. Exporta un respaldo .json de vez en cuando: si borras los datos del
           navegador, se pierden.
         </p>

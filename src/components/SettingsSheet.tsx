@@ -1,32 +1,41 @@
 import { DEFAULT_SETTINGS, useSettings } from '../lib/settings'
 import type { SpeechLang } from '../lib/types'
 import { speechSupported } from '../hooks/useSpeechFollow'
+import { FormatPicker } from './FormatPicker'
 import { Button, Sheet, Slider, Toggle } from './ui'
 
 const PRESETS: { name: string; text: string; bg: string }[] = [
+  { name: 'Noche', text: '#f4f6f9', bg: '#1c2431' },
   { name: 'Clásico', text: '#ffffff', bg: '#000000' },
-  { name: 'Amarillo', text: '#fde047', bg: '#000000' },
-  { name: 'Cian', text: '#22d3ee', bg: '#07060d' },
-  { name: 'Morado', text: '#f5f3ff', bg: '#2e1065' },
-  { name: 'Papel', text: '#111111', bg: '#f5f5f4' },
+  { name: 'Ámbar', text: '#f3dfa6', bg: '#1f2026' },
+  { name: 'Salvia', text: '#e8f1ee', bg: '#2f4544' },
+  { name: 'Papel', text: '#2b3748', bg: '#eef1f4' },
 ]
 
 export function SettingsSheet({
   open,
   onClose,
   mode,
+  recording,
 }: {
   open: boolean
   onClose: () => void
   mode: 'prompter' | 'recorder'
+  recording?: boolean
 }) {
   const { settings: s, update, reset } = useSettings()
   const isPrompter = mode === 'prompter'
 
   return (
     <Sheet open={open} onClose={onClose} title="Ajustes">
+      {!isPrompter && (
+        <section className="mb-5">
+          <h3 className="mb-2 text-xs font-extrabold tracking-[0.18em] text-teal uppercase">Video</h3>
+          <FormatPicker disabled={recording} />
+        </section>
+      )}
       <section>
-        <h3 className="mb-1 text-xs font-bold tracking-widest text-neon-purple uppercase">Lectura</h3>
+        <h3 className="mb-1 text-xs font-extrabold tracking-[0.18em] text-teal uppercase">Lectura</h3>
         <Slider label="Velocidad" value={s.speed} min={1} max={30} onChange={(v) => update({ speed: v })} />
         {isPrompter ? (
           <Slider
@@ -68,7 +77,7 @@ export function SettingsSheet({
 
       {isPrompter ? (
         <section className="mt-5">
-          <h3 className="mb-2 text-xs font-bold tracking-widest text-neon-purple uppercase">Colores</h3>
+          <h3 className="mb-2 text-xs font-extrabold tracking-[0.18em] text-teal uppercase">Colores</h3>
           <div className="flex flex-wrap gap-2">
             {PRESETS.map((p) => {
               const on = p.text === s.textColor && p.bg === s.bgColor
@@ -77,7 +86,7 @@ export function SettingsSheet({
                   key={p.name}
                   type="button"
                   onClick={() => update({ textColor: p.text, bgColor: p.bg })}
-                  className={`min-h-11 rounded-xl border px-3 text-sm font-semibold ${on ? 'border-neon-cyan ring-1 ring-neon-cyan' : 'border-white/15'}`}
+                  className={`min-h-11 rounded-xl px-3 text-sm font-bold shadow-[3px_3px_8px_rgb(140_152_170/0.5),-2px_-2px_6px_rgb(255_255_255/0.8)] ${on ? 'ring-2 ring-teal ring-offset-2 ring-offset-base' : ''}`}
                   style={{ color: p.text, background: p.bg }}
                 >
                   {p.name}
@@ -86,7 +95,7 @@ export function SettingsSheet({
             })}
           </div>
           <div className="mt-3 grid grid-cols-2 gap-3">
-            <label className="flex min-h-12 items-center justify-between rounded-xl bg-white/5 px-3 text-sm text-white/80">
+            <label className="clay-inset flex min-h-12 items-center justify-between rounded-xl px-3 text-sm font-semibold text-ink/80">
               Texto
               <input
                 type="color"
@@ -95,7 +104,7 @@ export function SettingsSheet({
                 className="size-9 cursor-pointer rounded-lg border-0 bg-transparent"
               />
             </label>
-            <label className="flex min-h-12 items-center justify-between rounded-xl bg-white/5 px-3 text-sm text-white/80">
+            <label className="clay-inset flex min-h-12 items-center justify-between rounded-xl px-3 text-sm font-semibold text-ink/80">
               Fondo
               <input
                 type="color"
@@ -108,7 +117,7 @@ export function SettingsSheet({
         </section>
       ) : (
         <section className="mt-5">
-          <h3 className="mb-1 text-xs font-bold tracking-widest text-neon-purple uppercase">Guion sobre la cámara</h3>
+          <h3 className="mb-1 text-xs font-extrabold tracking-[0.18em] text-teal uppercase">Guion sobre la cámara</h3>
           <Slider
             label="Alto del recuadro"
             value={s.overlayHeight}
@@ -130,7 +139,7 @@ export function SettingsSheet({
       )}
 
       <section className="mt-5">
-        <h3 className="mb-1 text-xs font-bold tracking-widest text-neon-purple uppercase">Opciones</h3>
+        <h3 className="mb-1 text-xs font-extrabold tracking-[0.18em] text-teal uppercase">Opciones</h3>
         {isPrompter && (
           <>
             <Toggle label="Espejo horizontal" checked={s.mirrorX} onChange={(v) => update({ mirrorX: v })} />
@@ -155,11 +164,11 @@ export function SettingsSheet({
         />
         {speechSupported() && (
           <label className="flex min-h-12 items-center justify-between py-2">
-            <span className="text-white/80">Idioma de «Sigue mi voz»</span>
+            <span className="font-semibold text-ink/80">Idioma de «Sigue mi voz»</span>
             <select
               value={s.speechLang}
               onChange={(e) => update({ speechLang: e.target.value as SpeechLang })}
-              className="min-h-11 rounded-xl border border-white/15 bg-card px-3 text-white"
+              className="clay-sm min-h-11 rounded-xl px-3 font-semibold text-ink"
             >
               <option value="es-CO">Español (Colombia)</option>
               <option value="es-ES">Español (España)</option>

@@ -1,3 +1,5 @@
+import type { RecFormat, RecQuality } from './formats'
+
 export interface Script {
   id: string
   title: string
@@ -32,4 +34,8 @@ export interface Settings {
   /** Opacidad del fondo del guion sobre la cámara, 0–1. */
   overlayOpacity: number
   speechLang: SpeechLang
+  /** Formato (proporción) del video grabado. */
+  recFormat: RecFormat
+  /** Calidad: lado corto del video en píxeles. */
+  recQuality: RecQuality
 }

@@ -53,6 +53,11 @@ export function cameraSupported(): CameraError | null {
   return null
 }
 
+export interface CameraPrefs {
+  orientation: 'portrait' | 'landscape' | 'auto'
+  quality: number
+}
+
 export function useCamera() {
   const [stream, setStream] = useState<MediaStream | null>(null)
   const [status, setStatus] = useState<CameraStatus>('idle')
@@ -66,29 +71,33 @@ export function useCamera() {
     setStatus('idle')
   }, [])
 
-  const start = useCallback(async () => {
+  const start = useCallback(async (prefs?: CameraPrefs) => {
     const unsupported = cameraSupported()
     if (unsupported) {
       setError(unsupported)
       setStatus('error')
       return
     }
-    setStatus('pidiendo')
+    setStatus((st) => (st === 'lista' ? st : 'pidiendo'))
     setError(null)
+    // Algunos Android no abren la cámara dos veces: se suelta la anterior primero.
+    streamRef.current?.getTracks().forEach((t) => t.stop())
     try {
-      // Celular vertical → video vertical 9:16 (reels/historias); horizontal → 16:9.
-      const portrait = window.matchMedia('(orientation: portrait)').matches
+      // Se pide la orientación del formato elegido; si es «auto», la del celular.
+      const short = prefs?.quality ?? 1080
+      const long = Math.round((short * 16) / 9)
+      const landscape =
+        prefs?.orientation === 'landscape' ||
+        (prefs?.orientation !== 'portrait' && !window.matchMedia('(orientation: portrait)').matches)
       const s = await navigator.mediaDevices.getUserMedia({
         video: {
           facingMode: 'user',
-          width: { ideal: portrait ? 1080 : 1920 },
-          height: { ideal: portrait ? 1920 : 1080 },
-          aspectRatio: { ideal: portrait ? 9 / 16 : 16 / 9 },
+          width: { ideal: landscape ? long : short },
+          height: { ideal: landscape ? short : long },
           frameRate: { ideal: 30 },
         },
         audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
       })
-      streamRef.current?.getTracks().forEach((t) => t.stop())
       streamRef.current = s
       setStream(s)
       setStatus('lista')

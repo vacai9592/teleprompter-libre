@@ -94,15 +94,15 @@ function EditorForm({ initial, navigate, onBack }: { initial: Script; navigate: 
           onFocus={(e) => title === DEFAULT_TITLE && e.target.select()}
           placeholder="Título del guion"
           aria-label="Título del guion"
-          className="min-h-12 min-w-0 flex-1 rounded-2xl bg-transparent px-3 text-xl font-bold outline-none focus:bg-white/5"
+          className="min-h-12 min-w-0 flex-1 rounded-2xl bg-transparent px-3 text-xl font-extrabold text-ink outline-none placeholder:text-muted/60 focus:bg-white/40"
         />
       </header>
 
-      <div className="flex items-center justify-between px-6 pb-2 text-xs text-white/50">
+      <div className="flex items-center justify-between px-6 pt-1 pb-3 text-xs font-semibold text-muted">
         <span>
           {countWords(content)} palabras · ~{estimateDuration(content)} leyendo
         </span>
-        <span className={status === 'guardado' ? 'text-neon-cyan/80' : ''}>
+        <span className={status === 'guardado' ? 'text-teal' : ''}>
           {status === 'guardado' ? '✓ Guardado' : 'Guardando…'}
         </span>
       </div>
@@ -116,10 +116,10 @@ function EditorForm({ initial, navigate, onBack }: { initial: Script; navigate: 
         placeholder="Escribe o pega aquí tu guion…"
         aria-label="Texto del guion"
         autoFocus={!initial.content}
-        className="mx-3 min-h-0 flex-1 resize-none rounded-3xl border border-white/10 bg-card/70 p-4 text-lg leading-relaxed text-white outline-none placeholder:text-white/30 focus:border-neon-purple/60 focus:shadow-[0_0_30px_-12px_var(--color-neon-purple)]"
+        className="clay-inset mx-3 min-h-0 flex-1 resize-none rounded-[1.75rem] p-5 text-lg leading-relaxed text-ink outline-none placeholder:text-muted/60 focus:ring-2 focus:ring-teal/40"
       />
 
-      <div className="grid grid-cols-2 gap-3 px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+      <div className="grid grid-cols-2 gap-3 px-3 pt-4 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <Button variant="primary" icon="play" disabled={empty} onClick={() => go('prompter')}>
           Teleprompter
         </Button>

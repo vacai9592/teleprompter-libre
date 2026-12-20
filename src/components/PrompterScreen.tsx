@@ -102,45 +102,45 @@ export function PrompterScreen({ id, onBack }: { id: string; onBack: () => void 
 
       {!playing && !counting && (
         <div className="pointer-events-none absolute inset-x-0 top-[max(1rem,env(safe-area-inset-top))] flex justify-center">
-          <span className="rounded-full bg-black/60 px-4 py-2 text-sm text-white/80 backdrop-blur">
+          <span className="frost rounded-full px-4 py-2 text-sm font-semibold text-white/90">
             {started ? 'En pausa · toca para seguir' : 'Toca el texto o ▶ para empezar'}
           </span>
         </div>
       )}
 
       <nav
-        className={`border-t border-white/10 bg-ink/90 px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur transition-opacity ${
+        className={`frost mx-2 mb-[max(0.5rem,env(safe-area-inset-bottom))] rounded-[2rem] px-3 pt-2 pb-3 transition-opacity ${
           playing ? 'opacity-40' : 'opacity-100'
         }`}
         aria-label="Controles del teleprompter"
       >
         <div className="mb-2 flex h-11 items-center justify-center gap-3">
           {voiceMode ? (
-            <span className="text-sm font-semibold text-neon-cyan">
+            <span className="text-sm font-bold text-[#a9dadd]">
               {voice.listening ? '● Escuchando: lee a tu ritmo' : playing ? 'Conectando micrófono…' : 'Sigue mi voz activado'}
             </span>
           ) : (
             <>
-              <IconButton icon="minus" label="Más lento" className="size-10!" onClick={() => update({ speed: Math.max(1, s.speed - 1) })} />
-              <span className="min-w-28 text-center text-sm text-white/70">
-                Velocidad <b className="font-mono text-lg text-neon-cyan">{s.speed}</b>
+              <IconButton tone="dark" icon="minus" label="Más lento" className="size-10!" onClick={() => update({ speed: Math.max(1, s.speed - 1) })} />
+              <span className="min-w-28 text-center text-sm font-semibold text-white/70">
+                Velocidad <b className="text-lg text-white tabular-nums">{s.speed}</b>
               </span>
-              <IconButton icon="plus" label="Más rápido" className="size-10!" onClick={() => update({ speed: Math.min(30, s.speed + 1) })} />
+              <IconButton tone="dark" icon="plus" label="Más rápido" className="size-10!" onClick={() => update({ speed: Math.min(30, s.speed + 1) })} />
             </>
           )}
         </div>
         <div className="flex items-center justify-between">
-          <IconButton icon="back" label="Volver" onClick={onBack} />
-          <IconButton icon="restart" label="Volver al inicio" onClick={restart} />
-          <IconButton
+          <IconButton tone="dark" icon="back" label="Volver" onClick={onBack} />
+          <IconButton tone="dark" icon="restart" label="Volver al inicio" onClick={restart} />
+          <IconButton tone="dark"
             icon={playing ? 'pause' : 'play'}
             label={playing ? 'Pausar' : 'Empezar'}
             size="lg"
-            className="bg-gradient-to-br! from-neon-purple to-neon-cyan text-white shadow-[0_0_24px_-4px_var(--color-neon-purple)]"
+            accent
             onClick={togglePlay}
           />
           {speechSupported() ? (
-            <IconButton
+            <IconButton tone="dark"
               icon="mic"
               label={voiceMode ? 'Desactivar «Sigue mi voz»' : 'Activar «Sigue mi voz» (experimental)'}
               active={voiceMode}
@@ -152,7 +152,7 @@ export function PrompterScreen({ id, onBack }: { id: string; onBack: () => void 
           ) : (
             <span className="size-12" aria-hidden="true" />
           )}
-          <IconButton
+          <IconButton tone="dark"
             icon="gear"
             label="Ajustes"
             onClick={() => {
